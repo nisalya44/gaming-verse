@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #11101c;
+  --color-plum: #21152f;
+  --color-surface: #1b1529;
+  --color-pink: #ff4fa3;
+  --color-coral: #ff6b70;
+  --color-orange: #ff9955;
+  --color-teal: #24c6ca;
+  --color-soft: #f5f1f7;
+  --color-muted: #b4a9c4;
+  --color-line: rgb(245 241 247 / 0.11);
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    background:
+      radial-gradient(90rem 40rem at 85% 38rem, rgb(255 79 163 / 0.07), transparent 60%),
+      radial-gradient(70rem 50rem at -10% 90rem, rgb(36 198 202 / 0.07), transparent 60%),
+      linear-gradient(var(--color-midnight), var(--color-plum) 55%, var(--color-midnight));
+    background-color: var(--color-midnight);
+    color: var(--color-soft);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; }
+  ::selection { background: var(--color-pink); color: var(--color-midnight); }
+}
+
+@layer components {
+  /* Wide, heavy cut for titles; the same family at normal width carries text. */
+  .display { font-stretch: 125%; font-weight: 850; letter-spacing: -0.015em; line-height: 0.95; text-wrap: balance; }
+  .heading { font-stretch: 116%; font-weight: 750; letter-spacing: -0.005em; }
+  .container-page { width: 100%; max-width: 86rem; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 40rem) { .container-page { padding-inline: 2rem; } }
+
+  /* The recurring motif: three sunset bands, after Miami deco facades. */
+  .horizon {
+    height: 9px; width: 3.5rem;
+    background: linear-gradient(var(--color-pink) 0 3px, transparent 3px 4px, var(--color-coral) 4px 6px,
+      transparent 6px 8px, var(--color-orange) 8px 9px);
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0 1.25rem; border-radius: 999px; font-weight: 700; font-size: 0.925rem;
+    border: 1px solid transparent; cursor: pointer; transition: background-color 0.2s, border-color 0.2s, filter 0.2s;
+  }
+  .btn-primary { background: var(--color-pink); color: var(--color-midnight); }
+  .btn-primary:hover { filter: brightness(1.12); }
+  .btn-ghost { background: rgb(17 16 28 / 0.55); border-color: var(--color-line); color: var(--color-soft); backdrop-filter: blur(8px); }
+  .btn-ghost:hover { border-color: rgb(245 241 247 / 0.4); }
+  .btn[aria-pressed="true"] { background: var(--color-soft); color: var(--color-midnight); border-color: var(--color-soft); }
+
+  .field {
+    min-height: 2.75rem; width: 100%; border-radius: 0.625rem; border: 1px solid var(--color-line);
+    background-color: var(--color-surface); color: var(--color-soft); padding: 0 0.875rem; font-size: 1rem;
+  }
+  .field::placeholder { color: var(--color-muted); }
+
+  .shelf {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 44%; gap: 1rem; overflow-x: auto;
+    scroll-snap-type: x mandatory; padding-block: 0.5rem; scrollbar-width: none;
+  }
+  @media (min-width: 40rem) { .shelf { grid-auto-columns: 12.5rem; gap: 1.25rem; } }
+  .shelf > * { scroll-snap-align: start; min-width: 0; }
+
+  .skeleton { background: rgb(245 241 247 / 0.07); border-radius: 0.625rem; animation: pulse 1.6s ease-in-out infinite; }
+  .page-enter { animation: fade 0.28s ease-out; }
+}
+
+@keyframes pulse { 50% { opacity: 0.45; } }
+@keyframes fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}
